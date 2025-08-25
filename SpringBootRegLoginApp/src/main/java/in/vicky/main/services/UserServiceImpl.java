@@ -1,0 +1,41 @@
+package in.vicky.main.services;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.stereotype.Service;
+
+import in.vicky.main.entities.User;
+import in.vicky.main.repository.UserRepository;
+
+@Service
+public class UserServiceImpl implements UserService {
+	
+	@Autowired
+	private UserRepository userRepository;
+	
+	@Override
+	public boolean register(User user) {
+		try {
+			userRepository.save(user);	
+			
+			return true;
+			
+		}catch(Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	@Override
+	public User loginser(String email, String password) {
+		User validUser = userRepository.findByEmail(email);
+		
+		if(validUser!=null && validUser.getPassword().equals(password)) {
+			
+			return validUser;
+		}
+		
+		return null;
+	}
+	
+}

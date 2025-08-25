@@ -1,0 +1,30 @@
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<title>Registration Page</title>
+	</head>
+	<body>
+		<h2>Registration Page</h2>
+		
+		<!--Message for sucess -->
+		<div th:if="${sucessMsg}">
+			<span style="color:green;" th:text="${sucessMsg}"></span>
+		</div>
+		
+		<!--Message for failure -->
+		
+		<div th:if="${errorMsg}">
+			<span style="color:red;" th:text="${errorMsg}"></span>			
+		</div>
+		<form th:action="@{/regForm}" th:object="${user}" method="POST">
+			Name: <input type="text" th:field="*{name}"><br><br>
+			Email: <input type="email" th:field="*{email}"><br><br>
+			Password: <input type="password" th:field="*{password}"><br><br>
+			Phone No: <input type="text" th:field="*{phoneNo}"><br><br>
+			<input type="submit" value="Register">
+		</form>
+		<br><br>
+		<a href="index.html">Home</a>
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+		<a href="loginPage">Login</a>
+	</body>	
+</html>
